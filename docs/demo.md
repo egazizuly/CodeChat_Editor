@@ -41,6 +41,10 @@ CodeChat Editor. If not, see
    6. Write an equation.
    7. Add a TOC and a readme.
    8. Talk about style -- document function parameters,
+   9. Collapse and expand headings with the mouse or keyboard. Show nested
+      headings, the heading that follows a collapsed section, and a mixed
+      code/document section. Navigate through a collapsed section and show that
+      hidden source is restored without changing the file.
 
 TODO: I'd like a good project that needs all these items. Something simple.
 Perhaps a programming challenge?
