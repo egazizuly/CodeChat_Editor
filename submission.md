@@ -722,3 +722,51 @@ The pull request remains in Draft status. Two GitHub workflows are awaiting main
 All four reported issues have been addressed in the implementation, and the updated automated test suite passes.
 
 The changes have been verified through local automated tests and a successful build. Further maintainer review and any required integration checks remain pending.
+
+## Final Submission - Koshkinbayeva Aidana
+
+Github username: 
+
+### Contributions
+
+Audited the specification for severe code-review issues for final submission.
+
+### Last LLM spec review
+
+prompt (Copilot / GPT-Luna-6): Task: Audit toc.md for ambiguities, flaws, missed details, duplications, contradictions, unclear ownership, missing acceptance criteria, and inconsistent terminology. Classify findings by severity. Do not invent requirements.
+
+#### Findings:
+
+**F1 (high) — test ownership was ambiguous.** Standalone test modules were nested under `CodeChatEditor-test.mts`, although they are separate modules. 
+**Fixed:** moved the test modules and `Run tests` entry to sibling entries under `Tests`. 
+
+**F2 (medium) — `HashReader.mts` was duplicated.** It appeared once in the implementation inventory and once under NPM/esbuild. **Fixed:** removed the duplicate from the tooling section.
+
+~~F3 (low) — generated `rust-types` entries were omitted. Not changed because the TOC is a curated implementation map.~~ 
+~~F4 (low) — bare server `xref` entries do not show source filenames. Not changed because they resolve to uniquely identified headings.~~
+
+### Implementation review rounds
+
+| Round | Findings number | How fixed (briefly) |
+|---|---:|---|
+| 5 | 1 | Mixed-mode discovery missed headings nested in lists and blockquotes; added recursive discovery and parent-scoped folding with regression coverage. |
+
+
+### Last LLM implementation review
+
+prompt (Copilot / GPT-Luna-6): Review toc.md, focusing on code/implementation parts. Audit for severe issues: ambiguities, contradictions, missing critical behavior, duplicate normative rules, unsafe assumptions, unclear scope/ownership, missing acceptance criteria, inconsistent terminology. Classify by severity.
+
+#### Findings
+
+1. **[Medium] Test modules are owned by `CodeChatEditor-test.mts` instead of the Tests scope.**
+   The collapsible, nested, lifecycle, identity, mixed-range, and mixed-state test modules
+   appeared as children of `CodeChatEditor-test.mts`, although they are separate test files.
+   **Fixed:** moved these modules and `Run tests` to sibling entries under `Tests`.
+
+~~2. [Low] Bare server cross-reference entries do not show filenames.~~
+The entries resolve to existing project headings, so this is not a missing implementation
+ownership or acceptance criterion.
+
+~~3. [Low] The TOC does not enumerate generated `rust-types` artifacts.~~
+No required behavior or scope rule depends on generated artifacts; changed nothing.
+

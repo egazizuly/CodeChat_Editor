@@ -34,10 +34,14 @@
         "outDir": "out",
         "rootDir": "./src",
         "strict": true,
-        // Starting in TypeScript 6.0, no ambient type packages are
-        // auto-included. Add these explicitly. See the
-        // [TypeScript 5.x to 6.0 Migration Guide](https://gist.github.com/privatenumber/3d2e80da28f84ee30b77d53e1693378f#16-types-defaults-to-).
-        "types": ["node", "mocha"]
+        // Keep ambient type packages out of this project until their
+        // dependencies are installed locally.
+        "types": []
     },
-    "exclude": ["node_modules", "static", "HashReader.js", "eslint.config.js"]
+    "exclude": [
+        "node_modules",
+        "static",
+        "HashReader.js",
+        "eslint.config.js"
+    ]
 }
